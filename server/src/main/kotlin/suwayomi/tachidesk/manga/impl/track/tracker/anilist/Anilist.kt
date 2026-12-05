@@ -9,6 +9,7 @@ import suwayomi.tachidesk.manga.impl.track.tracker.Tracker
 import suwayomi.tachidesk.manga.impl.track.tracker.anilist.dto.ALOAuth
 import suwayomi.tachidesk.manga.impl.track.tracker.extractToken
 import suwayomi.tachidesk.manga.impl.track.tracker.model.Track
+import suwayomi.tachidesk.manga.impl.track.tracker.model.TrackRelatedResult
 import suwayomi.tachidesk.manga.impl.track.tracker.model.TrackSearch
 import uy.kohesive.injekt.injectLazy
 import java.io.IOException
@@ -245,6 +246,11 @@ class Anilist(
         userId: Int,
         query: String,
     ): List<TrackSearch> = api(userId).search(query)
+
+    suspend fun getRelated(
+        userId: Int,
+        remoteId: Long,
+    ): TrackRelatedResult = api(userId).getRelated(remoteId)
 
     override suspend fun refresh(
         userId: Int,
